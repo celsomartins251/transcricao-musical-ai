@@ -27,7 +27,7 @@ CHORD_TEMPLATES = {
 }
 
 def estimate_harmony(y, sr):
-    chroma = librosa.feature.chroma_cqt(y=y, sr=sr)
+    chroma = librosa.feature.chroma_cqt(y=y, sr=sr, hop_length=4096)
     profile = np.mean(chroma, axis=1)
     key_profiles = {
         "major": np.array([6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88]),
@@ -76,7 +76,7 @@ def run_pipeline(job_id: str, audio_path: Path):
         bpm = float(np.asarray(tempo).reshape(-1)[0])
         key, chords = estimate_harmony(y, sr)
         job.update(progress=25, stage="Separando instrumentos")
-        command = ["python", "-m", "demucs", "--two-stems", "vocals", "-o", str(out_dir), str(audio_path)]
+        command = ["python", "-m", "demucs", "-o", str(out_dir), str(audio_path)]
         proc = subprocess.run(command, capture_output=True, text=True, timeout=3600)
         if proc.returncode != 0:
             raise RuntimeError("Falha na separação Demucs: " + (proc.stderr[-1800:] or proc.stdout[-1800:]))
