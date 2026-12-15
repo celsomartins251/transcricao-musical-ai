@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Estúdio de transcrição e análise musical com IA.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Transcrição Musical AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">♪</span><div><strong>TRANSCRIÇÃO</strong><small>MUSICAL AI</small></div></div>
+      <nav aria-label="Navegação principal">
+        <button class="nav-item active" data-view="studio">◉ <span>Estúdio</span></button>
+        <button class="nav-item" data-view="projects">▤ <span>Projetos</span></button>
+        <button class="nav-item" data-view="exports">⇧ <span>Exportações</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Ambiente de desenvolvimento</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">ANÁLISE MUSICAL INTELIGENTE</span><h1>Estúdio de transcrição</h1></div><div class="version">VERSÃO 0.1</div></header>
+
+      <section class="view" id="studio">
+        <div class="intro"><h2>Transforme áudio em informação musical.</h2><p>Envie uma gravação para preparar a análise de instrumentos, notas, harmonia e ritmo.</p></div>
+        <section class="panel upload-panel">
+          <div class="section-heading"><div><span class="step">01</span><h3>Arquivo de áudio</h3></div><span class="tag">MP3 · WAV · FLAC · M4A</span></div>
+          <label class="drop-zone" id="drop-zone" for="audio-file">
+            <span class="upload-icon">↑</span><strong>Arraste seu áudio para cá</strong><span>ou toque para selecionar um arquivo</span>
+            <input id="audio-file" type="file" accept="audio/*">
+          </label>
+          <div class="file-row"><span id="file-name">Nenhum arquivo selecionado</span><audio id="audio-preview" controls></audio></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><div><span class="step">02</span><h3>O que deseja identificar?</h3></div><span class="tag">MÓDULOS PLANEJADOS</span></div>
+          <div class="feature-grid">
+            <article class="feature"><span>♫</span><div><strong>Instrumentos e stems</strong><p>Separação de voz, baixo, bateria, piano, guitarra e outros instrumentos.</p></div><em>Em desenvolvimento</em></article>
+            <article class="feature"><span>♬</span><div><strong>Notas e melodias</strong><p>Transcrição de linhas melódicas e conteúdo polifônico para edição.</p></div><em>Em desenvolvimento</em></article>
+            <article class="feature"><span>⌁</span><div><strong>Cifras e harmonia</strong><p>Reconhecimento de acordes, tonalidade, inversões e progressões harmônicas.</p></div><em>Em desenvolvimento</em></article>
+            <article class="feature"><span>♩</span><div><strong>Ritmo e andamento</strong><p>Detecção de BPM, fórmula de compasso e estrutura rítmica.</p></div><em>Em desenvolvimento</em></article>
+          </div>
+          <div class="actions"><button class="primary" id="analyze-button" disabled>Iniciar análise <span>→</span></button><p id="status" role="status">A IA ainda não está conectada. Esta versão prepara a interface e o recebimento do áudio.</p></div>
+        </section>
+        <div class="notice"><strong>Precisão em primeiro lugar</strong><p>Os resultados futuros terão indicação de confiança e permitirão correção manual. A separação de áudio e a transcrição são etapas distintas; a interface não exibirá resultados fictícios.</p></div>
+      </section>
+
+      <section class="view" id="projects" hidden><div class="intro"><h2>Projetos</h2><p>Suas sessões de análise aparecerão aqui quando o armazenamento de projetos for integrado.</p></div><div class="empty-state">Nenhum projeto criado.</div></section>
+      <section class="view" id="exports" hidden><div class="intro"><h2>Exportações</h2><p>Área reservada para MIDI, MusicXML, PDF e arquivos de áudio separados.</p></div><div class="empty-state">Nenhuma exportação disponível.</div></section>
+      <footer>TRANSCRIÇÃO MUSICAL AI <span>•</span> Construção inicial</footer>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
