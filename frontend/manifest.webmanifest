@@ -1,0 +1,10 @@
+{
+  "name": "Transcrição Musical AI",
+  "short_name": "Transcrição AI",
+  "description": "Estúdio de transcrição e análise musical.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": []
+}
