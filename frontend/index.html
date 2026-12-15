@@ -43,7 +43,7 @@
             <article class="feature"><span>⌁</span><div><strong>Cifras e harmonia</strong><p>Reconhecimento de acordes, tonalidade, inversões e progressões harmônicas.</p></div><em>Em desenvolvimento</em></article>
             <article class="feature"><span>♩</span><div><strong>Ritmo e andamento</strong><p>Detecção de BPM, fórmula de compasso e estrutura rítmica.</p></div><em>Em desenvolvimento</em></article>
           </div>
-          <div class="server-config"><label for="api-url">Endereço do servidor de análise</label><input id="api-url" type="url" placeholder="https://seu-servidor.onrender.com" autocomplete="url"><small>O servidor precisa estar publicado. O endereço fica salvo neste dispositivo.</small></div>
+          <div class="server-config"><label for="api-url">Endereço do servidor de análise</label><input id="api-url" type="url" placeholder="https://seu-servidor.onrender.com" autocomplete="url"><div class="api-actions"><button type="button" id="check-api" class="secondary">Testar conexão</button><span id="api-status" role="status">Servidor não verificado</span></div><small>O endereço fica salvo neste dispositivo. O processamento exige o backend publicado; o GitHub Pages sozinho não processa áudio.</small></div>
           <div class="actions"><button class="primary" id="analyze-button" disabled>Iniciar análise <span>→</span></button><p id="status" role="status">Carregue um áudio e configure o endereço do servidor para iniciar.</p></div>
           <section id="analysis-results" class="results" hidden aria-live="polite"></section>
         </section>
