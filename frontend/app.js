@@ -18,8 +18,8 @@ apiInput.addEventListener("input", () => {
 });
 
 async function checkApi() {
-  const base = apiInput.value.trim().replace(/\\/$/, "");
-  if (!/^https?:\\/\\//i.test(base)) { apiStatus.textContent = "Informe uma URL HTTPS válida."; return; }
+  const base = (apiInput.value.trim().endsWith("/") ? apiInput.value.trim().slice(0, -1) : apiInput.value.trim());
+  if (!(base.startsWith("https://") || base.startsWith("http://")) ) { apiStatus.textContent = "Informe uma URL HTTPS válida."; return; }
   apiStatus.textContent = "Verificando servidor…";
   checkApiButton.disabled = true;
   try {
