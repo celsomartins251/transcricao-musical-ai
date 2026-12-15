@@ -43,7 +43,9 @@
             <article class="feature"><span>⌁</span><div><strong>Cifras e harmonia</strong><p>Reconhecimento de acordes, tonalidade, inversões e progressões harmônicas.</p></div><em>Em desenvolvimento</em></article>
             <article class="feature"><span>♩</span><div><strong>Ritmo e andamento</strong><p>Detecção de BPM, fórmula de compasso e estrutura rítmica.</p></div><em>Em desenvolvimento</em></article>
           </div>
-          <div class="actions"><button class="primary" id="analyze-button" disabled>Iniciar análise <span>→</span></button><p id="status" role="status">A IA ainda não está conectada. Esta versão prepara a interface e o recebimento do áudio.</p></div>
+          <div class="server-config"><label for="api-url">Endereço do servidor de análise</label><input id="api-url" type="url" placeholder="https://seu-servidor.onrender.com" autocomplete="url"><small>O servidor precisa estar publicado. O endereço fica salvo neste dispositivo.</small></div>
+          <div class="actions"><button class="primary" id="analyze-button" disabled>Iniciar análise <span>→</span></button><p id="status" role="status">Carregue um áudio e configure o endereço do servidor para iniciar.</p></div>
+          <section id="analysis-results" class="results" hidden aria-live="polite"></section>
         </section>
         <div class="notice"><strong>Precisão em primeiro lugar</strong><p>Os resultados futuros terão indicação de confiança e permitirão correção manual. A separação de áudio e a transcrição são etapas distintas; a interface não exibirá resultados fictícios.</p></div>
       </section>
