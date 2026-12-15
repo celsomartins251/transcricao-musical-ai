@@ -2,40 +2,43 @@
 
 Aplicativo web independente para análise de gravações musicais, com interface PWA e API Python.
 
-## O que está implementado nesta versão
+## Funcionalidades implementadas no código
 
-- Upload de arquivos de áudio de até 100 MB.
-- Reprodução local antes do envio.
+- Upload de arquivos de áudio de até 100 MB e reprodução local.
 - API assíncrona com consulta de progresso.
-- Separação de áudio em quatro stems pelo Demucs: voz, bateria, baixo e acompanhamento ("other").
-- Estimativa de andamento (BPM), tonalidade e acordes por análise de cromagrama.
-- Download dos stems WAV gerados.
-- Interface responsiva e configuração do endereço da API pelo próprio aplicativo.
+- Separação em quatro grupos de áudio pelo Demucs: voz, bateria, baixo e acompanhamento.
+- Estimativa de BPM, tonalidade e acordes por cromagrama.
+- Download dos stems WAV.
+- Interface responsiva com verificação de conexão do servidor.
 
-As estimativas harmônicas são automáticas e podem exigir correção manual. O Demucs separa quatro grupos de fontes, não isola individualmente todos os instrumentos de uma mixagem.
+As estimativas de harmonia são automáticas e podem exigir revisão. A separação padrão do Demucs gera quatro grupos, não faixas isoladas de cada instrumento individual.
 
-## Limitações explícitas
+## Limitações desta versão
 
-A transcrição nota a nota de cada instrumento, partitura editável, MIDI e MusicXML ainda não estão implementados. Não são exibidos resultados fictícios para essas funções. O próximo módulo de desenvolvimento é a transcrição polifônica por stem e a edição musical.
+Transcrição nota a nota de cada instrumento, partitura editável, MIDI e MusicXML ainda não estão implementados. O sistema não exibe resultados fictícios dessas funções.
 
-## Publicação
+## Frontend
 
-### Frontend
-O frontend é publicado pelo GitHub Pages:
+Publicado pelo GitHub Pages:
 https://celsomartins251.github.io/transcricao-musical-ai/
 
-### Backend
-O GitHub Pages hospeda apenas arquivos estáticos. Para processar áudio, publique a pasta `backend/` em um serviço que execute Docker e aceite processamento de áudio. Existe um blueprint em `render.yaml`.
+## Publicar o backend
 
-Após publicar a API:
-1. Copie a URL HTTPS do serviço.
-2. Abra o aplicativo.
-3. Cole a URL no campo "Endereço do servidor de análise".
-4. Selecione um áudio e toque em "Iniciar análise".
+O GitHub Pages hospeda apenas os arquivos estáticos. A análise de áudio exige um servidor Python/Docker.
 
-A primeira execução do Demucs baixa os pesos do modelo e pode demorar. O serviço precisa ter memória e CPU suficientes; instâncias gratuitas com memória limitada podem encerrar o processamento.
+Há um Blueprint preparado em `render.yaml`. Ele está configurado para o plano Standard (1 CPU, 2 GB RAM), atualmente listado pelo Render por US$ 25/mês. A criação não é automática: é necessário revisar e aprovar no painel do Render. O plano gratuito (512 MB) não é adequado para executar Demucs de forma confiável.
 
-## Execução local do backend
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/celsomartins251/transcricao-musical-ai)
+
+Depois da implantação:
+1. Aguarde o serviço ficar disponível.
+2. Copie a URL HTTPS terminada em `.onrender.com`.
+3. Abra o frontend, cole a URL no campo "Endereço do servidor de análise".
+4. Toque em "Testar conexão". Quando aparecer "API disponível", carregue o áudio e inicie a análise.
+
+A primeira análise pode demorar porque o Demucs precisa baixar os pesos do modelo. Arquivos são processados temporariamente no servidor; os trabalhos em andamento ficam em memória e são perdidos se o serviço reiniciar.
+
+## Executar localmente
 
 Na pasta `backend/`:
 
@@ -44,11 +47,11 @@ docker build -t transcricao-musical-ai .
 docker run --rm -p 8000:8000 transcricao-musical-ai
 ```
 
-API: `http://localhost:8000`
-Verificação: `GET /health`
+API local: `http://localhost:8000`
+Saúde: `GET /health`
 
 ## Estrutura
 
 - `frontend/`: PWA HTML/CSS/JavaScript.
-- `backend/app/`: API FastAPI e pipeline de análise.
-- `render.yaml`: configuração inicial de publicação do backend.
+- `backend/app/`: FastAPI e pipeline Demucs/librosa.
+- `render.yaml`: blueprint de publicação do backend.
