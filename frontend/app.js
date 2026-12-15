@@ -6,6 +6,8 @@ const analyzeButton = document.querySelector("#analyze-button");
 const status = document.querySelector("#status");
 const apiInput = document.querySelector("#api-url");
 const results = document.querySelector("#analysis-results");
+const checkApiButton = document.querySelector("#check-api");
+const apiStatus = document.querySelector("#api-status");
 let selectedFile = null;
 let currentObjectUrl = null;
 
@@ -15,6 +17,20 @@ apiInput.addEventListener("input", () => {
   updateButton();
 });
 
+async function checkApi() {
+  const base = apiInput.value.trim().replace(/\\/$/, "");
+  if (!/^https?:\\/\\//i.test(base)) { apiStatus.textContent = "Informe uma URL HTTPS válida."; return; }
+  apiStatus.textContent = "Verificando servidor…";
+  checkApiButton.disabled = true;
+  try {
+    const response = await fetch(base + "/health", {method:"GET"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    apiStatus.textContent = data.status === "ok" ? "Conectado — API disponível" : "Resposta inesperada do servidor";
+  } catch (error) { apiStatus.textContent = "Não foi possível conectar: " + error.message; }
+  finally { checkApiButton.disabled = false; }
+}
+checkApiButton.addEventListener("click", checkApi);
 function updateButton() {
   analyzeButton.disabled = !(selectedFile && apiInput.value.trim());
 }
